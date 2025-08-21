@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>صفحة هبوط إعلانـية بسيطة</title>
+  <meta name="description" content="صفحة هبوط إعلانية بسيطة وسريعة التحميل مع نموذج تجميع بيانات وزر تواصل واتساب.">
+  <meta property="og:title" content="صفحة هبوط إعلانـية بسيطة">
+  <meta property="og:description" content="صفحة هبوط إعلانية بسيطة وسريعة التحميل.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <style>
+    /* Reset صغير */
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Kufi Arabic", "Noto Sans Arabic", Arial, sans-serif; line-height: 1.6; color: #111; background: #fff; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    :root {
+      --brand: #6C5CE7;
+      --brand-2: #00D2D3;
+      --text: #111;
+      --muted: #667085;
+      --bg-soft: #f6f7fb;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+
+    /* شريط علوي */
+    .topbar { position: sticky; top: 0; z-index: 50; background: #ffffffcc; backdrop-filter: blur(8px); border-bottom: 1px solid #eee; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; }
+    .logo { font-weight: 800; letter-spacing: .3px; }
+    .logo b{ color: var(--brand); }
+    .nav a.cta { padding: 10px 16px; border-radius: 999px; background: var(--brand); color: #fff; box-shadow: var(--shadow); }
+
+    /* البطل */
+    .hero { position: relative; overflow: hidden; background: linear-gradient(135deg, #eef1ff 0%, #f7fffe 100%); }
+    .hero-inner{ display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; padding: 56px 0; align-items: center; }
+    .badge { display:inline-flex; gap:8px; align-items:center; font-size: 13px; background: #fff; border:1px solid #eee; padding: 6px 10px; border-radius: 999px; color: var(--muted); }
+    .hero h1{ font-size: clamp(28px, 4vw, 44px); margin: 10px 0 6px; line-height: 1.15; }
+    .hero p{ color: #444; font-size: clamp(14px, 1.7vw, 18px); }
+    .hero-actions{ display:flex; gap:12px; flex-wrap: wrap; margin-top: 18px; }
+    .btn{ display:inline-flex; align-items:center; gap:10px; padding: 12px 18px; border-radius: 12px; border: 1px solid #ddd; background: #fff; cursor:pointer; font-weight: 600; }
+    .btn.primary{ background: var(--brand); color:#fff; border-color: transparent; }
+    .btn.whatsapp{ background: #25D366; color: #fff; border-color: transparent; }
+    .hero-card{ background: #fff; border: 1px solid #eee; border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .hero-card h3{ margin:0 0 10px; }
+    .form-grid{ display:grid; gap:10px; }
+    .input{ padding: 12px 14px; border-radius: 12px; border:1px solid #ddd; font: inherit; width: 100%; }
+    .note{ font-size: 12px; color: var(--muted); }
+    .illus{ aspect-ratio: 4/3; border-radius: var(--radius); background: radial-gradient(1000px 400px at 100% 0%, #e8e5ff 0, transparent 70%), radial-gradient(900px 300px at 0% 100%, #dffdfb 0, transparent 70%), linear-gradient(135deg, #fff, #f8f9ff); border: 1px solid #eee; box-shadow: var(--shadow); display:flex; align-items:center; justify-content:center; }
+    .illus span{ font-weight:700; color:#555; }
+
+    /* مميزات */
+    .features{ background: var(--bg-soft); padding: 48px 0; }
+    .features .grid{ display:grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+    .card{ background:#fff; border: 1px solid #eee; border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .card h4{ margin: 0 0 6px; }
+    .kpis{ display:grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 18px; }
+    .kpi{ background:#fff; border: 1px dashed #ddd; border-radius: 12px; padding: 12px; text-align:center; }
+    .kpi b{ font-size: 22px; display:block; }
+
+    /* تذييل */
+    footer{ padding: 30px 0; color: var(--muted); }
+    footer .row{ display:flex; gap: 10px; align-items:center; justify-content: space-between; flex-wrap: wrap; }
+
+    /* تجاوبية */
+    @media (max-width: 900px){
+      .hero-inner{ grid-template-columns: 1fr; }
+      .features .grid{ grid-template-columns: 1fr; }
+      .kpis{ grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 480px){
+      .nav a.cta{ display:none; }
+      .kpis{ grid-template-columns: 1fr; }
+    }
+
+    /* Toast */
+    .toast{ position: fixed; inset-inline: 16px; bottom: 16px; background:#111; color:#fff; padding: 12px 16px; border-radius: 12px; opacity:0; transform: translateY(12px); transition: .3s ease; pointer-events:none; }
+    .toast.show{ opacity:1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <nav class="nav" aria-label="الشريط العلوي">
+        <div class="logo" aria-label="الشعار">Brand<b>Plus</b></div>
+        <a href="#lead" class="cta">احجز عرضك الآن</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="copy">
+          <div class="badge" aria-label="شعار ثقة">
+            <span>⚡</span><span>عرض محدود – خصم 40%</span>
+          </div>
+          <h1>نمِّ مبيعاتك عبر صفحة هبوط سريعة وجذّابة</h1>
+          <p>صفحة إعلانية محسّنة للتحويل تجمع بيانات العملاء وتوصلك مباشرة عبر واتساب أو البريد.</p>
+          <div class="hero-actions">
+            <a href="#lead" class="btn primary">جرّب الآن</a>
+            <button class="btn whatsapp" id="whatsapp-btn" type="button" aria-label="تواصل واتساب">تواصل واتساب</button>
+          </div>
+          <div class="kpis" role="list" aria-label="أرقام سريعة">
+            <div class="kpi" role="listitem"><b>+250%</b><span>تحسّن بالنقرات</span></div>
+            <div class="kpi" role="listitem"><b>1.2s</b><span>سرعة التحميل</span></div>
+            <div class="kpi" role="listitem"><b>+35%</b><span>نسبة التحويل</span></div>
+          </div>
+        </div>
+
+        <div class="hero-card" id="lead">
+          <h3>احصل على العرض الآن</h3>
+          <p class="note">املأ البيانات وسنعاود التواصل خلال وقت قصير.</p>
+          <form id="lead-form" class="form-grid" aria-label="نموذج تجميع بيانات">
+            <label>
+              <span class="note">الاسم الكامل</span>
+              <input class="input" type="text" name="name" placeholder="مثال: مريم محمود" required minlength="2" />
+            </label>
+            <label>
+              <span class="note">البريد الإلكتروني</span>
+              <input class="input" type="email" name="email" placeholder="example@email.com" required />
+            </label>
+            <label>
+              <span class="note">رقم واتساب</span>
+              <input class="input" type="tel" name="phone" placeholder="+33 6 00 00 00 00" required />
+            </label>
+            <label>
+              <span class="note">ما الذي تريده؟</span>
+              <textarea class="input" name="message" rows="3" placeholder="أخبرنا باحتياجك المختصر..." required></textarea>
+            </label>
+            <button class="btn primary" type="submit">إرسال الطلب</button>
+            <small class="note">بالنقر على "إرسال" أنت توافق على سياسة الخصوصية.</small>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <div class="grid" role="list" aria-label="مميزات">
+          <article class="card" role="listitem">
+            <h4>تحميل فائق السرعة</h4>
+            <p>كود نظيف وخفيف يساعد على نتائج أفضل في محركات البحث وتجربة مستخدم أنعم.</p>
+          </article>
+          <article class="card" role="listitem">
+            <h4>جاهزة للتحويل</h4>
+            <p>عناصر دعوة لاتخاذ إجراء واضحة مع تركيز على جمع البيانات وإقناع الزائر.</p>
+          </article>
+          <article class="card" role="listitem">
+            <h4>متجاوبة لكل الشاشات</h4>
+            <p>تصميم يعمل بسلاسة على الهواتف، التابلت، وأجهزة الكمبيوتر.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="معاينة">
+      <div class="container" style="padding: 36px 0 8px;">
+        <div class="illus"><span>منطقة صورة/فيديو إعلانك</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div>© <span id="year"></span> BrandPlus</div>
+        <div><a href="#">سياسة الخصوصية</a> • <a href="#">الشروط</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // --- إعدادات سريعة ---
+    const WHATSAPP_NUMBER = "YOUR_NUMBER_WITH_COUNTRY_CODE"; // أمثلة: "+9665xxxxxxx" أو "+2126xxxxxxx"
+    const MAILTO = "info@example.com";
+
+    // سنة ديناميكية
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // زر واتساب
+    document.getElementById('whatsapp-btn').addEventListener('click', () => {
+      const url = `https://wa.me/${WHATSAPP_NUMBER.replace(/[^+0-9]/g,'')}`;
+      window.open(url, '_blank');
+    });
+
+    // نموذج
+    const form = document.getElementById('lead-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      const msg = `طلب جديد:%0Aالاسم: ${encodeURIComponent(data.name)}%0Aالبريد: ${encodeURIComponent(data.email)}%0Aالهاتف: ${encodeURIComponent(data.phone)}%0Aالرسالة: ${encodeURIComponent(data.message)}`;
+      let opened = false;
+
+      // جرّب فتح واتساب إن تم ضبط الرقم
+      if (WHATSAPP_NUMBER && WHATSAPP_NUMBER !== "YOUR_NUMBER_WITH_COUNTRY_CODE") {
+        const wa = `https://wa.me/${WHATSAPP_NUMBER.replace(/[^+0-9]/g,'')}?text=${msg}`;
+        window.open(wa, '_blank');
+        opened = true;
+      }
+
+      // وإلا استخدم mailto كبديل
+      if (!opened && MAILTO && MAILTO !== "info@example.com") {
+        const mail = `mailto:${MAILTO}?subject=${encodeURIComponent("طلب عرض من صفحة الهبوط")}&body=${msg}`;
+        window.location.href = mail;
+        opened = true;
+      }
+
+      // إشعار
+      showToast(opened ? "تم إرسال طلبك. سنعاودك قريبًا ✅" : "تم حفظ بياناتك محليًا — حدّث إعدادات التواصل لإرسالها تلقائيًا ✉️");
+      localStorage.setItem('lead', JSON.stringify(data));
+      form.reset();
+    });
+
+    // Toast بسيط
+    function showToast(text){
+      const t = document.getElementById('toast');
+      t.textContent = text;
+      t.classList.add('show');
+      setTimeout(()=> t.classList.remove('show'), 3000);
+    }
+  </script>
+</body>
+</html>
